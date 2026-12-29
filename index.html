@@ -5,50 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FLASH VPN</title>
 <style>
-body {
-  margin: 0;
-  background: #080d1b;
-  color: white;
-  font-family: sans-serif;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#070b16;color:white;
+ font-family:Tahoma,Arial,sans-serif;
 }
-.container {
-  padding: 70px 20px;
+.app{max-width:430px;margin:auto;padding:28px 20px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#28a0ff}
+.tag{color:#8b9bb4;font-size:12px}
+.card{
+ background:linear-gradient(145deg,#111d35,#0b1222);
+ border:1px solid #1d3456;border-radius:22px;
+ padding:22px;margin-top:25px;text-align:center;
 }
-h1 {
-  color: #168cff;
-  font-size: 35px;
+h2{font-size:20px;margin:10px 0;color:#eaf4ff}
+.status{color:#9eabc0;font-size:13px;margin:12px}
+.connect{
+ width:155px;height:155px;border-radius:50%;
+ border:5px solid #168bff;
+ background:radial-gradient(circle,#173e70,#09152b 70%);
+ color:white;font-size:19px;font-weight:bold;
+ margin:22px auto;display:block;
+ box-shadow:0 0 30px #087cff55;
 }
-p {
-  color: #b8c5d8;
+.connect:active{transform:scale(.96)}
+.country{
+ display:flex;align-items:center;justify-content:space-between;
+ background:#101c31;border:1px solid #263d5d;
+ padding:17px;border-radius:14px;margin-top:15px;
 }
-button {
-  background: #087cff;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 16px 35px;
-  font-size: 18px;
-  margin-top: 30px;
+.country select{
+ background:#172a46;color:white;border:0;padding:9px;
+ border-radius:8px;font-size:14px;
 }
-#status {
-  margin-top: 25px;
-  color: #55d6a5;
-}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.info div{background:#101c31;padding:17px;border-radius:14px;text-align:center}
+.info small{color:#8495ad}
+.info strong{display:block;margin-top:9px;color:#48adff}
+.footer{text-align:center;color:#62738c;font-size:11px;margin-top:25px}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>FLASH VPN</h1>
-  <p>به دنیای اتصال امن خوش آمدید</p>
-  <button onclick="showStatus()">شروع اتصال</button>
-  <div id="status">وضعیت: آماده</div>
+<div class="app">
+ <div class="header">
+  <div class="logo">⚡ FLASH VPN</div>
+  <div class="tag">SECURE CONNECTION</div>
+ </div>
+
+ <div class="card">
+  <h2>اتصال امن و سریع</h2>
+  <div class="status" id="status">وضعیت: آماده اتصال آزمایشی</div>
+  <button class="connect" id="connect" onclick="toggleConnection()">اتصال</button>
+  <div class="status" id="message">برای شروع دکمه را بزنید</div>
+ </div>
+
+ <div class="card">
+  <h2>انتخاب موقعیت سرور</h2>
+  <div class="country">
+   <span>🌍 کشور سرور</span>
+   <select id="country">
+    <option>🇩🇪 آلمان</option>
+    <option>🇳🇱 هلند</option>
+    <option>🇫🇷 فرانسه</option>
+    <option>🇬🇧 انگلیس</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="info">
+  <div><small>زمان اتصال</small><strong id="timer">00:00</strong></div>
+  <div><small>وضعیت سرویس</small><strong>نسخه آزمایشی</strong></div>
+ </div>
+
+ <div class="footer">FLASH VPN • نسخه 1.0 آزمایشی</div>
 </div>
 
 <script>
-function showStatus() {
-  document.getElementById("status").innerText =
-    "این نسخه آزمایشی است؛ اتصال VPN هنوز فعال نیست.";
+let connected=false,seconds=0,clock=null;
+
+function toggleConnection(){
+ const button=document.getElementById("connect");
+ const status=document.getElementById("status");
+ const message=document.getElementById("message");
+
+ if(!connected){
+  connected=true;
+  button.innerText="قطع اتصال";
+  status.innerText="وضعیت: حالت نمایشی روشن است";
+  message.innerText="این نسخه هنوز به سرور VPN متصل نیست.";
+  clock=setInterval(()=>{
+   seconds++;
+   document.getElementById("timer").innerText=
+   String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+   String(seconds%60).padStart(2,"0");
+  },1000);
+ }else{
+  connected=false;
+  clearInterval(clock);
+  button.innerText="اتصال";
+  status.innerText="وضعیت: آماده اتصال آزمایشی";
+  message.innerText="اتصال نمایشی قطع شد";
+  seconds=0;
+  document.getElementById("timer").innerText="00:00";
+ }
 }
 </script>
 </body>
