@@ -1,0 +1,25 @@
+{
+  "app": "FLASH VPN",
+  "servers": [
+    {
+      "country": "Germany",
+      "flag": "🇩🇪",
+      "status": "testing"
+    },
+    {
+      "country": "Netherlands",
+      "flag": "🇳🇱",
+      "status": "testing"
+    },
+    {
+      "country": "France",
+      "flag": "🇫🇷",
+      "status": "testing"
+    },
+    {
+      "country": "United Kingdom",
+      "flag": "🇬🇧",
+      "status": "testing"
+    }
+  ]
+}
