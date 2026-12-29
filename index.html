@@ -111,5 +111,19 @@ function toggleConnection(){
  }
 }
 </script>
+ <script>
+async function loadServers() {
+    try {
+        const response = await fetch('servers.json');
+        const data = await response.json();
+
+        console.log('FLASH VPN Servers:', data.servers);
+    } catch (error) {
+        console.log('Server list unavailable');
+    }
+}
+
+loadServers();
+ </script>
 </body>
 </html>
