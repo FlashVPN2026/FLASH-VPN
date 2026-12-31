@@ -82,9 +82,40 @@ h2{font-size:20px;margin:10px 0;color:#eaf4ff}
 </div>
 
 <script>
-let connected=false,seconds=0,clock=null;
+let connected = false;
+let seconds = 0;
+let clock = null;
 
-function toggleConnection(){
+function toggleConnection() {
+    const button = document.getElementById("connect");
+    const message = document.getElementById("message");
+
+    if (!connected) {
+        if (window.AndroidVPN) {
+            message.innerText = "درخواست مجوز اتصال...";
+            AndroidVPN.connect();
+        } else {
+            message.innerText = "ارتباط با اندروید برقرار نیست";
+        }
+    } else {
+        connected = false;
+        clearInterval(clock);
+        button.innerText = "اتصال";
+        message.innerText = "اتصال قطع شد";
+        seconds = 0;
+        document.getElementById("timer").innerText = "00:00";
+    }
+}
+
+function onVpnPermissionResult(success) {
+    const message = document.getElementById("message");
+
+    if (success) {
+        message.innerText = "مجوز صادر شد؛ آماده راه‌اندازی تونل";
+    } else {
+        message.innerText = "مجوز VPN صادر نشد";
+    }
+     }{
  const button=document.getElementById("connect");
  const status=document.getElementById("status");
  const message=document.getElementById("message");
